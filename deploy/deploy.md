@@ -10,20 +10,22 @@
 
 [一键部署到Sealos](#sealos部署)
 
-[一键部署到Claw Cloud](#claw部署)
-
 [一键部署到Zeabur](#zeabur部署)
 
 ## Docker Compose 部署
 
-> [!TIP]
-> 一键安装Docker和Docker Compose
-> `curl -fsSL "https://get.docker.com" | /bin/sh`
-
-下载`docker-compose.yml`
+Install Docker with Compose V2 for your operating system: [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/) or [Docker Engine for Linux](https://docs.docker.com/engine/install/) with the [Compose plugin](https://docs.docker.com/compose/install/linux/). Start Docker, then check that both commands succeed:
 
 ```shell
-wget https://wechat2rss.xlab.app/docker-compose.yml
+docker info
+docker compose version
+```
+
+Create a directory for this deployment and run the remaining Compose commands there. Download the template once, before entering your license details:
+
+```shell
+mkdir wechat2rss && cd wechat2rss
+curl -fL https://wechat2rss.xlab.app/docker-compose.yml -o docker-compose.yml
 ```
 
 修改配置文件，填写`LIC_EMAIL`、`LIC_CODE`和`RSS_HOST`等配置到环境变量中
@@ -42,6 +44,8 @@ vi docker-compose.yml
 docker compose up -d
 ```
 
+Run `docker compose ps`. With the template's default port mapping, open `http://localhost:8080` in a browser on the Docker host. From another machine, use the host address and published port configured for your deployment. If the page does not open, check `docker compose logs --tail 100 wechat2rss` on the host. The logs contain the management token; redact it before sharing them.
+
 部署完成后，继续[登录和使用](guide)
 
 ### 升级
@@ -53,11 +57,7 @@ docker compose up -d
 
 ### 迁移
 
-复制整个部署的文件夹到新服务器，在文件夹里启动服务
-
-```shell
-docker compose up -d
-```
+Follow the [migration steps in the FAQ](./qa#服务迁移) to stop the source instance, copy the deployment directory including its data, and start the destination instance.
 
 ## Railway部署
 
